@@ -36,6 +36,42 @@ export const projects = [
   /* Featured                                                              */
   /* --------------------------------------------------------------------- */
   {
+    id: 'sushiduo',
+    ticket: '017',
+    tier: 'featured',
+    year: 2026,
+    language: 'TypeScript',
+    categories: ['frontend', 'backend', 'creative'],
+    repo: repoUrl('sushiduo'),
+    demo: 'https://sushiduo-d13cd.web.app',
+    demoLabelKey: 'linkLive',
+    image: 'assets/projects/sushiduo.webp',
+    title: { es: 'sushiDuo — duelo de sushi para dos', en: 'sushiDuo — a sushi duel for two' },
+    kicker: {
+      es: 'React 19 + Firebase · PWA en tiempo real con una caja de sushi en 3D',
+      en: 'React 19 + Firebase · realtime PWA with a 3D sushi box',
+    },
+    summary: {
+      es: 'PWA privada para dos personas que cuentan, cada una desde su móvil, cuántas piezas de sushi comen. El marcador se sincroniza en tiempo real, una caja 3D se vacía con cada pieza y cada comida queda guardada como una etiqueta ilustrada con sus propios datos. Sin conexión se puede seguir contando: lo pendiente se guarda en el móvil y se envía al volver la red. Cada espacio admite exactamente a dos personas.',
+      en: 'A private PWA for two people who count, each on their own phone, how many sushi pieces they eat. The score syncs in real time, a 3D box empties with every piece and each meal is kept as an illustrated label drawn from its own data. Counting keeps working offline: pending taps are stored on the phone and sent once the network is back. Each space holds exactly two people.',
+    },
+    highlights: {
+      es: [
+        'Sin servidor propio: el cliente escribe con transacciones de Firestore y unas reglas de seguridad estrictas validan cada cambio: el marcador solo avanza pieza a pieza, con su operación registrada, y nadie puede entrar en un espacio ajeno',
+        'Cada toque lleva un identificador único: los reintentos y la cola sin conexión nunca cuentan una pieza dos veces',
+        'Escena en Three.js con piezas modeladas en Blender mediante un script de Python, animada con GSAP y con alternativa para movimiento reducido',
+        '36 pruebas unitarias, 44 de reglas y escrituras contra los emuladores de Firebase y 29 de Playwright con dos usuarios a la vez',
+      ],
+      en: [
+        'No custom server: the client writes through Firestore transactions and strict security rules validate every change: the score only moves piece by piece, each with its recorded operation, and nobody can enter someone else\'s space',
+        'Every tap carries a unique id: retries and the offline queue never count a piece twice',
+        'Three.js scene with pieces modelled in Blender through a Python script, animated with GSAP and with a reduced-motion alternative',
+        '36 unit tests, 44 rules and write tests against the Firebase emulators and 29 Playwright tests with two simultaneous users',
+      ],
+    },
+    stack: ['React 19', 'TypeScript', 'Vite 8', 'Firebase Auth', 'Firestore', 'Three.js', 'GSAP', 'Blender', 'PWA', 'Vitest', 'Playwright'],
+  },
+  {
     id: 'teamfinder',
     ticket: '016',
     tier: 'featured',
