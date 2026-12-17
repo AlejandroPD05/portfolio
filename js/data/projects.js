@@ -36,6 +36,44 @@ export const projects = [
   /* Featured                                                              */
   /* --------------------------------------------------------------------- */
   {
+    id: 'libreria-alba',
+    ticket: '018',
+    tier: 'featured',
+    year: 2026,
+    language: 'TypeScript',
+    categories: ['frontend', 'api'],
+    repo: repoUrl('libreria-alba'),
+    demo: 'https://libreria-alba.web.app',
+    demoLabelKey: 'linkLive',
+    image: 'assets/projects/libreria-alba.webp',
+    title: { es: 'La librería de Alba — diario de lectura', en: 'La librería de Alba — reading journal' },
+    kicker: {
+      es: 'React 19 + Firebase · libro 3D y sin conexión',
+      en: 'React 19 + Firebase · 3D book & offline',
+    },
+    summary: {
+      es: 'Biblioteca personal hecha a medida para una lectora real: estanterías de madera con los lomos de sus libros, ficha con un libro 3D que se gira, registro de páginas, cronómetro, calendario, estadísticas y cuaderno de citas. Al escribir un título o un ISBN, rellena la ficha con datos de Open Library, Google Books y Wikipedia; si una fuente no tiene un dato, lo deja vacío en lugar de inventarlo. Se instala como app, funciona sin conexión y se sincroniza entre dispositivos. Se puede probar sin crear cuenta. La interfaz está en español.',
+      en: 'A personal library built to order for one real reader: wooden shelves lined with the spines of her books, a book page with a 3D volume you can turn, page logging, a timer, a calendar, statistics and a notebook for quotes. Type a title or an ISBN and it fills in the record from Open Library, Google Books and Wikipedia; when a source lacks a value, the field stays empty instead of being made up. It installs as an app, works offline and syncs across devices. You can try it without an account. The interface is in Spanish.',
+    },
+    highlights: {
+      es: [
+        'Sincronización por diferencias con Firestore: solo se escriben los documentos y campos que cambian, los registros de lectura se fusionan entre dispositivos y las reglas limitan a cada persona a sus propios datos',
+        'Búsqueda en dos catálogos a la vez que junta ediciones repetidas, prioriza las que están en español y, si hay dudas con la portada, enseña las parecidas para elegir',
+        'El libro sale de su estante y vuela hasta la ficha 3D con View Transitions y Web Animations; hay un ajuste propio para reducir el movimiento',
+        'Cuatro temas visuales con modo claro y oscuro, y un carné con 40 logros calculados a partir de los datos que desbloquean adornos, marcapáginas y acabados de lomo',
+        'App instalable con Workbox: abre sin conexión y avisa de cada versión nueva sin recargar por su cuenta',
+      ],
+      en: [
+        'Diff-based sync with Firestore: only the documents and fields that change are written, reading logs merge across devices, and security rules restrict each person to their own data',
+        'Searches two catalogues at once, merges duplicate editions, puts Spanish ones first and, when a cover is uncertain, shows similar ones to pick from',
+        'Books leave their shelf and fly into the 3D view using View Transitions and Web Animations, with an in-app setting to reduce motion',
+        'Four visual themes in light and dark mode, plus a reader card with 40 achievements computed from the data that unlock ornaments, bookmarks and spine finishes',
+        'Installable app built on Workbox: opens offline and announces each new version without reloading on its own',
+      ],
+    },
+    stack: ['React 19', 'TypeScript', 'Vite 8', 'Firebase Auth', 'Cloud Firestore', 'PWA', 'Workbox', 'View Transitions', 'CSS 3D'],
+  },
+  {
     id: 'sushiduo',
     ticket: '017',
     tier: 'featured',
