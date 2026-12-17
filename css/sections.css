@@ -728,3 +728,266 @@ html.js .hero.is-ready .hero-name .ch {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   About — "Recorrido" timeline (git graph: support lane + development lane)
+   ========================================================================== */
+
+.journey {
+  margin-top: var(--space-9);
+}
+
+.journey-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-7);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.journey-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+}
+
+.journey-timeline {
+  /* Column widths and lane positions, shared by the dots (CSS) and the SVG
+     graph (JS reads the dots back). */
+  --date-w: 168px;
+  --gutter: 88px;
+  --lane-it: 20px;
+  --lane-dev: 60px;
+  --dot: 14px;
+
+  position: relative;
+}
+
+.journey-graph {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.journey-path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.journey-track .journey-path {
+  stroke: var(--border-soft);
+}
+
+.journey-live .journey-path--it {
+  stroke: var(--text-muted);
+  stroke-width: 2.5;
+}
+
+.journey-live .journey-path--dev {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.journey-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-step {
+  --lane-x: var(--lane-dev);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--date-w) var(--gutter) minmax(0, 1fr);
+  padding-bottom: var(--space-7);
+}
+
+.journey-step:last-child {
+  padding-bottom: 0;
+}
+
+.journey-step[data-lane="it"] {
+  --lane-x: var(--lane-it);
+}
+
+.journey-date {
+  grid-column: 1;
+  margin: 0;
+  padding: 1px var(--space-4) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.02em;
+  text-align: right;
+  color: var(--text-muted);
+  transition: color var(--t-fast) ease;
+}
+
+.journey-dot {
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  left: calc(var(--date-w) + var(--lane-x));
+  width: var(--dot);
+  height: var(--dot);
+  margin-left: calc(var(--dot) / -2);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+  transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease,
+    box-shadow var(--t-fast) ease;
+}
+
+.journey-step[data-tag="merge"] .journey-dot {
+  --dot: 20px;
+  top: -1px;
+}
+
+.journey-step[data-tag="head"] .journey-dot {
+  border-style: dashed;
+}
+
+.journey-step.is-reached .journey-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+.journey-step[data-lane="it"].is-reached .journey-dot {
+  border-color: var(--text-muted);
+  background: var(--text-muted);
+  box-shadow: 0 0 0 5px var(--border-soft);
+}
+
+.journey-step[data-tag="merge"].is-reached .journey-dot {
+  background: var(--bg);
+  border-width: 5px;
+}
+
+.journey-step[data-tag="head"].is-reached .journey-dot {
+  border-style: solid;
+  animation: journey-head-pulse 2.4s var(--ease-out) infinite;
+}
+
+@keyframes journey-head-pulse {
+  0%   { box-shadow: 0 0 0 0 var(--shadow-accent); }
+  70%  { box-shadow: 0 0 0 12px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.journey-step.is-reached .journey-date {
+  color: var(--text);
+}
+
+.journey-body {
+  grid-column: 3;
+  max-width: 64ch;
+}
+
+.journey-tag {
+  display: inline-block;
+  margin: 0 0 var(--space-2);
+  padding: 1px var(--space-2);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--accent-strong);
+}
+
+.journey-step[data-lane="it"] .journey-tag {
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.journey-step[data-tag="merge"] .journey-tag {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.journey-step-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.journey-text {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.journey-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease,
+    color var(--t-fast) ease;
+}
+
+.journey-project::after {
+  content: "↗";
+  color: var(--accent);
+}
+
+.journey-project:hover,
+.journey-project:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.journey-project:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .journey-timeline {
+    --date-w: 0px;
+    --gutter: 56px;
+    --lane-it: 14px;
+    --lane-dev: 40px;
+  }
+
+  .journey-step {
+    grid-template-columns: var(--gutter) minmax(0, 1fr);
+  }
+
+  .journey-date {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0 0 var(--space-1);
+    text-align: left;
+  }
+
+  .journey-body {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}

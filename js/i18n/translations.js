@@ -208,6 +208,19 @@ export const translations = {
     en: 'Try another category or clear the search.',
   },
   clearFilters: { es: 'Borrar filtros', en: 'Clear filters' },
+  journeyTitle: { es: 'Recorrido', en: 'Journey' },
+  journeyNote: {
+    es: 'De resolver incidencias a construir las herramientas',
+    en: 'From fixing incidents to building the tools',
+  },
+  journeyTagIt: { es: 'soporte', en: 'support' },
+  journeyTagDev: { es: 'desarrollo', en: 'development' },
+  journeyTagBranch: { es: 'nueva rama · desarrollo', en: 'new branch · development' },
+  journeyTagMerge: { es: 'merge · soporte → desarrollo', en: 'merge · support → development' },
+  journeyTagHead: { es: 'HEAD · desarrollo', en: 'HEAD · development' },
+  journeyProjectsLabel: { es: 'Proyectos de esta etapa', en: 'Projects from this stage' },
+  journeyOpenProject: { es: 'Abrir la ficha técnica de {name}', en: 'Open the technical brief for {name}' },
+
   archiveTitle: { es: 'Más proyectos y experimentos', en: 'More projects and experiments' },
   archiveNote: {
     es: 'Piezas creativas, juegos y herramientas — todos con código público.',

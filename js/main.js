@@ -13,6 +13,7 @@ import { runIntro } from './intro.js';
 import { initHero } from './hero.js';
 import { initNav } from './nav.js';
 import { initProjects } from './projects.js';
+import { initJourney } from './journey.js';
 import { initStack } from './stack.js';
 import { initContact } from './contact.js';
 import { initCv } from './cv.js';
@@ -78,6 +79,7 @@ function boot() {
   initHero();
   initNav();
   initProjects();
+  initJourney();
   initStack();
   initContact();
   initCv();
