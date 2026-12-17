@@ -11,6 +11,8 @@
 }
 
 html {
+  /* Reserve the scrollbar so locking scroll under the dialog does not shift the page. */
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);
   -webkit-text-size-adjust: 100%;

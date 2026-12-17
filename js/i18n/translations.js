@@ -186,8 +186,8 @@ export const translations = {
   /* --- Projects --------------------------------------------------------- */
   titleProjects: { es: 'Proyectos', en: 'Projects' },
   projectsNote: {
-    es: '{total} repositorios · {featured} destacados con ficha técnica',
-    en: '{total} repositories · {featured} featured with a technical brief',
+    es: '{total} proyectos · {featured} destacados con ficha técnica',
+    en: '{total} projects · {featured} featured with a technical brief',
   },
   filtersLabel: { es: 'Filtrar:', en: 'Filter:' },
   chipAll: { es: 'Todos', en: 'All' },
@@ -215,9 +215,15 @@ export const translations = {
   },
   linkLive: { es: 'Ver en vivo', en: 'View live' },
   linkCode: { es: 'Código', en: 'Code' },
+  cardDetails: { es: 'Ficha técnica', en: 'Technical brief' },
+  cardDetailsLabel: { es: 'Ficha técnica de {title}', en: 'Technical brief for {title}' },
+  dialogClose: { es: 'Cerrar ficha', en: 'Close brief' },
+  dialogHighlights: { es: 'Lo más destacado', en: 'Highlights' },
+  dialogStack: { es: 'Tecnologías', en: 'Tech stack' },
   linkSchema: { es: 'Ver esquema', en: 'View schema' },
+  linkDataModel: { es: 'Ver modelo de datos', en: 'View data model' },
   linkRepoOnly: { es: 'Ver repositorio', en: 'View repository' },
-  viewAllRepos: { es: 'Ver los {n} repositorios en GitHub', en: 'See all {n} repositories on GitHub' },
+  viewAllRepos: { es: 'Ver todos los repositorios en GitHub', en: 'See every repository on GitHub' },
   resultsLabel: { es: 'Mostrando {n} de {total}', en: 'Showing {n} of {total}' },
 
   /* --- Stack ------------------------------------------------------------ */

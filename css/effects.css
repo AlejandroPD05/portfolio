@@ -42,6 +42,24 @@ html.has-custom-cursor textarea {
   cursor: text;
 }
 
+/* A modal <dialog> renders in the top layer, above the fixed cursor layers,
+   so while one is open the native pointer comes back and the layers hide. */
+html.has-custom-cursor:has(dialog[open]),
+html.has-custom-cursor:has(dialog[open]) body {
+  cursor: auto;
+}
+
+html.has-custom-cursor:has(dialog[open]) a,
+html.has-custom-cursor:has(dialog[open]) button,
+html.has-custom-cursor:has(dialog[open]) [role="button"] {
+  cursor: pointer;
+}
+
+html.has-custom-cursor:has(dialog[open]) .fx-cursor-dot,
+html.has-custom-cursor:has(dialog[open]) .fx-cursor-ring {
+  display: none;
+}
+
 /* --- Custom cursor: the two pointer layers -------------------------------- */
 
 html.has-custom-cursor .fx-cursor-dot,

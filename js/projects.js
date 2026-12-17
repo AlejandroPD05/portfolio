@@ -13,11 +13,11 @@ import {
   getCategoryCounts,
   getFeaturedProjects,
   getProjectCount,
-  getTotalRepoCount,
   GITHUB_PROFILE,
 } from './data/projects.js';
-import { createProjectCard } from './ui/project-card.js';
+import { createProjectCard, createSpotlightCard } from './ui/project-card.js';
 import { createArchiveRow } from './ui/archive-row.js';
+import { closeProjectDialog } from './ui/project-dialog.js';
 import { observeReveals } from './reveal.js';
 
 const SEARCH_DEBOUNCE_MS = 120;
@@ -93,6 +93,15 @@ function resetFilters() {
   renderResults();
 }
 
+function renderSpotlight(projects) {
+  if (!elements.spotlight) return;
+  clear(elements.spotlight);
+  elements.spotlight.hidden = projects.length === 0;
+  projects.forEach((project) => {
+    elements.spotlight.append(createSpotlightCard(project, getLang()));
+  });
+}
+
 function renderGrid(projects) {
   clear(elements.grid);
   projects.forEach((project) => {
@@ -120,32 +129,44 @@ function renderResults() {
   const lang = getLang();
   const matches = filterProjects(state, lang);
   const featured = matches.filter((project) => project.tier === 'featured');
+  // Without a spotlight container every featured project falls back to the grid.
+  const spotlight = elements.spotlight
+    ? featured.filter((project) => project.spotlight).sort((a, b) => a.spotlight - b.spotlight)
+    : [];
+  const grid = featured.filter((project) => !spotlight.includes(project));
   const archive = matches.filter((project) => project.tier !== 'featured');
 
   const nothingFound = matches.length === 0;
 
   if (nothingFound) {
+    renderSpotlight([]);
+    elements.grid.hidden = false;
     clear(elements.grid);
     elements.grid.append(createEmptyState());
     renderArchive([]);
   } else {
-    renderGrid(featured);
+    renderSpotlight(spotlight);
+    renderGrid(grid);
+    elements.grid.hidden = grid.length === 0;
     renderArchive(archive);
   }
 
   renderCounter(getProjectCount(), matches.length);
+  if (elements.spotlight) observeReveals(elements.spotlight);
   observeReveals(elements.grid);
   observeReveals(elements.archive);
 }
 
 function renderNote() {
   elements.note.textContent = t('projectsNote', {
-    total: getTotalRepoCount(),
+    total: getProjectCount(),
     featured: getFeaturedProjects().length,
   });
 }
 
 function renderAll() {
+  // The dialog is rendered in one language: close it instead of leaving it stale.
+  closeProjectDialog();
   renderNote();
   renderChips();
   renderResults();
@@ -155,7 +176,7 @@ function renderAll() {
 function renderArchiveLink() {
   if (!elements.allRepos) return;
   elements.allRepos.href = GITHUB_PROFILE;
-  elements.allRepos.textContent = t('viewAllRepos', { n: getTotalRepoCount() });
+  elements.allRepos.textContent = t('viewAllRepos');
 }
 
 function onSearchInput(event) {
@@ -171,6 +192,7 @@ function onSearchInput(event) {
 
 export function initProjects() {
   elements = {
+    spotlight: qs('#spotlightList'),
     grid: qs('#projectGrid'),
     archive: qs('#archiveList'),
     archiveHead: qs('#archiveHead'),
